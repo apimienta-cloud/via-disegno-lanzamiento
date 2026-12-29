@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Via Disegno, lanzamiento</title>
+<meta name="claude:search" content="Presentación interactiva de Wasabi para el lanzamiento de Via Disegno, diciembre 2026: objetivos, desafío, referencias, conceptos, estrategia de contenidos y medición. Se recorre a pantalla completa con scroll, flechas o clic, con videos de referencia que se reproducen de a uno. Verde oscuro, lima y crema, con la forma de W de la agencia. Landing, deck, propuesta creativa.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="media/portada.jpg" as="image" media="(min-width:821px)">
+<link rel="preload" href="media/portada-movil.jpg" as="image" media="(max-width:820px)">
+<style>
+@font-face{font-family:InterVD;src:url(fonts/Inter-Regular.woff2);font-weight:400}
+@font-face{font-family:InterVD;src:url(fonts/Inter-Italic.woff2);font-weight:400;font-style:italic}
+@font-face{font-family:InterVD;src:url(fonts/Inter-SemiBold.woff2);font-weight:600}
+@font-face{font-family:InterVD;src:url(fonts/Inter-SemiBoldItalic.woff2);font-weight:600;font-style:italic}
+@font-face{font-family:InterVD;src:url(fonts/Inter-ExtraBold.woff2);font-weight:800}
+@font-face{font-family:InterVD;src:url(fonts/Inter-ExtraBoldItalic.woff2);font-weight:800;font-style:italic}
+/* --d es la profundidad de las muescas de la W; al ser una propiedad registrada se puede animar */
+@property --d{syntax:"<length>";inherits:true;initial-value:0px}
+:root{color-scheme:light;--g:#004612;--l:#92c100;--c:#f5e3cf;--e:cubic-bezier(.2,.75,.15,1);--io:cubic-bezier(.7,0,.2,1)}
+.pn,.wk,.mk i{--w:polygon(0 0,calc(50% - 1.28*var(--d)) 0,calc(50% - .866*var(--d)) var(--d),calc(50% - .452*var(--d)) 0,calc(50% + .452*var(--d)) 0,calc(50% + .866*var(--d)) var(--d),calc(50% + 1.28*var(--d)) 0,100% 0,100% 100%,calc(50% + .414*var(--d)) 100%,50% calc(100% - var(--d)),calc(50% - .414*var(--d)) 100%,0 100%)}
+/* 1rem = 16px en una pantalla de 1920x1080: todo escala como una diapositiva */
+html{font-size:min(.8333vw,1.4815vh);scrollbar-width:none;background:var(--c)}
+html::-webkit-scrollbar{display:none}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{font:400 1.75rem/1.5 InterVD,Inter,system-ui,sans-serif;color:var(--g);background:var(--c);overflow-x:clip;-webkit-font-smoothing:antialiased}
+b{font-weight:600}h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+ul{list-style:none;padding:0}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}a{color:inherit}
+:focus-visible{outline:.2rem solid var(--l);outline-offset:.4rem}
+.sc{position:relative;height:calc(var(--n,1)*100svh)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.lay{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:7rem 8rem;pointer-events:none}
+/* dentro de un marco o panel W el texto se centra respecto del panel, no de la pantalla */
+.stage:has(>.pn,>.fr)>.lay{padding:calc(8.9svh + 1rem) 8rem calc(2.7svh + 1rem)}
+.lay.on{pointer-events:auto}
+.st{font-size:3.5rem;line-height:1.32;letter-spacing:-.018em;max-width:92rem;text-wrap:pretty}.st+.st{margin-top:3rem}
+/* apariciones */
+.rv{opacity:0;transform:translateY(3rem);transition:opacity .4s,transform .5s}
+.rv.on{opacity:1;transform:none;transition:opacity .9s var(--e) calc(var(--i,0)*90ms + var(--t,0ms)),transform 1.1s var(--e) calc(var(--i,0)*90ms + var(--t,0ms))}
+.rv.past{transform:translateY(-3rem)}
+.sp .m{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .05em .16em;margin:-.12em -.05em -.16em}
+.sp .m>i{display:inline-block;font-style:inherit;transform:translateY(125%);transition:transform .4s}
+.sp.on .m>i{transform:none;transition:transform 1s var(--e) calc(var(--k)*22ms + var(--t,0ms))}
+.sp.past .m>i{transform:translateY(-125%)}
+/* panel W */
+.pn{position:absolute;inset:15%;background:var(--g);color:var(--c);--d:0px;clip-path:var(--w);transform:scale(.93);transition:--d .5s,inset 1.1s var(--io),transform .6s}
+.pn.on{--d:8.4rem;transform:none;transition:--d 1.2s var(--e) .25s,inset 1.1s var(--io),transform 1.2s var(--e)}
+.pn.big{inset:8.9% 1.56% 2.7%}
+.pt{position:absolute;inset:0 20%;display:flex;align-items:center;color:var(--c);font-size:9.5rem;text-align:left;pointer-events:none}
+.pt h2{font-size:inherit;letter-spacing:-.04em;line-height:1.02;max-width:9em}
+.lay.cr{color:var(--c)}
+.fr{position:absolute;inset:8.9% 1.56% 2.7%;width:96.88%;height:88.4%;overflow:visible;fill:none;stroke:var(--g);stroke-width:1.5}
+.fr path{stroke-dasharray:1;stroke-dashoffset:1.002;transition:stroke-dashoffset .5s}.fr.on path{stroke-dashoffset:0;transition:stroke-dashoffset 2.2s var(--io)}
+.pill{background:var(--g);color:var(--c);border-radius:2.4rem;padding:2.2rem 3.4rem;font-weight:600;text-wrap:balance}
+@media(max-width:820px){
+html{font-size:calc(6.4px + 1.02vw)}body{font-size:1.6rem}
+.sc[data-steps="1"]{height:auto}.sc[data-steps="1"] .stage{position:relative;height:auto;min-height:100svh}
+.lay{padding:6.4rem 2.4rem}.stage:has(>.pn,>.fr)>.lay{padding:8.4rem 2.6rem 2.8rem}.st{font-size:2.5rem}
+.pn{inset:22% 5%}.pn.on{--d:4.6rem}.pn.big{inset:7rem 1.4rem 1.4rem}.pt{inset:0 11%;font-size:5rem}
+.fr{inset:7rem 1.4rem 1.4rem;width:calc(100% - 2.8rem);height:calc(100% - 8.4rem)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:fixed;z-index:20;inset:0 0 auto;height:6rem;padding:0 1.56vw;display:flex;align-items:center;justify-content:space-between;color:var(--g);pointer-events:none;transition:color .5s}
+header>*{pointer-events:auto}
+header[data-top=dark]{color:#fff}
+header .wm{width:8.4rem;height:auto;display:block;fill:currentColor}
+header a,header button{display:grid;place-items:center;min-height:44px;min-width:44px}
+.wk{display:block;width:8.1rem;height:2.1rem;background:currentColor;--d:.85rem;clip-path:var(--w)}
+#bar{position:fixed;z-index:21;left:0;bottom:0;height:.35rem;width:100%;background:var(--l);transform:scaleX(0);transform-origin:0 0;transition:transform .7s var(--e),background .4s}
+#bar.lm{background:var(--g)}
+@media(max-width:820px){header{padding:0 1.6rem;height:6.4rem;background:var(--c);transition:background .4s,color .4s}header[data-top=dark]{background:none}header[data-top=lime]{background:var(--l)}}
+#nav{position:fixed;z-index:30;inset:0;background:var(--g);color:var(--c);visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--io),visibility 0s .8s;display:flex;flex-direction:column;justify-content:space-between;padding:9rem 8vw 4rem;gap:2rem;overflow:auto}
+#nav.open{visibility:visible;clip-path:inset(0);transition:clip-path .8s var(--io)}
+#nav ul{columns:2;column-gap:6rem;margin-block:auto}#nav li{overflow:hidden;break-inside:avoid}
+#nav li button{display:block;width:100%;font-size:4.2rem;font-weight:600;letter-spacing:-.04em;line-height:1.5;transform:translateY(110%);transition:transform .4s,color .3s,padding .5s var(--e)}
+#nav.open li button{transform:none;transition:transform .9s var(--e) calc(.25s + var(--i)*60ms),color .3s,padding .5s var(--e)}
+#nav li button:hover,#nav li button.cur{color:var(--l)}#nav li button:hover{padding-left:2.4rem}
+#nav footer{display:flex;gap:1.6rem 4rem;flex-wrap:wrap;align-items:center;font-size:1.5rem}
+#nav footer button{border:1.5px solid var(--c);border-radius:9rem;padding:.8rem 2.2rem;min-height:44px;transition:.3s}#nav footer button:hover{background:var(--c);color:var(--g)}
+#x{position:absolute;top:0;right:1.56vw;height:6rem;min-width:44px;min-height:44px;font-weight:600;font-size:1.6rem}
+@media(max-width:820px){#nav ul{columns:1}#nav li button{font-size:2.7rem}#x{right:1.6rem}}
+</style>
+<header data-top="dark"><a href="#portada" aria-label="Wasabi, volver al inicio"><svg class="wm" viewBox="0 0 277 46" fill-rule="evenodd"><path d="M261.2 1.2L260.5 2.1L260.5 44.4L261.6 45.1L276.9 45.1L276.9 1.2ZM213.2 1.4L213.0 2.0L213.0 44.4L213.2 44.8L242.5 44.9L248.0 43.8L250.4 42.6L253.6 40.0L254.9 38.2L255.9 35.8L256.4 32.8L256.4 30.2L255.8 26.9L254.8 24.9L253.2 23.1L251.1 21.5L251.2 20.8L253.4 18.5L254.6 16.6L255.1 14.2L255.1 11.6L254.6 8.6L253.8 6.6L251.8 4.2L248.0 2.1L243.1 1.1L213.8 1.1ZM229.4 28.4L230.4 27.4L237.1 27.4L238.6 27.9L239.4 28.6L239.9 29.8L239.9 30.9L239.0 32.4L238.1 33.0L236.2 33.2L230.1 33.1L229.4 32.4ZM229.8 12.1L230.5 11.4L236.6 11.5L237.9 12.0L238.8 12.9L239.0 14.8L238.6 15.6L237.0 16.9L230.5 17.0L229.6 16.1ZM174.6 1.2L173.2 3.8L172.9 5.4L169.2 14.8L168.9 16.5L168.1 17.9L166.9 22.0L166.1 23.4L165.9 24.8L162.1 34.4L161.8 36.1L158.9 43.5L158.9 44.8L159.8 45.1L174.9 45.1L175.9 44.5L177.5 39.6L178.6 38.4L190.2 38.4L191.2 39.6L192.2 42.9L193.4 45.0L209.6 45.0L210.0 44.6L209.8 42.9L209.0 41.5L208.8 40.1L208.0 38.8L207.8 37.4L207.0 36.0L206.8 34.6L205.0 30.5L204.8 29.1L204.0 27.8L203.6 26.0L194.6 1.6L193.1 1.1ZM184.4 15.1L185.0 15.6L188.1 24.5L188.9 25.8L188.9 26.6L188.1 27.2L180.6 27.2L179.9 26.5L184.0 15.4ZM81.1 1.4L80.1 2.9L78.9 7.0L78.1 8.4L77.9 9.8L75.1 16.6L73.8 21.1L73.1 22.2L65.8 43.1L65.2 43.9L65.4 44.9L66.0 45.1L81.1 45.1L82.5 44.4L84.1 39.4L85.4 38.4L96.5 38.4L97.6 39.0L99.2 44.1L100.2 45.0L116.4 45.0L116.8 44.5L116.6 43.8L116.0 42.8L115.6 41.0L101.2 1.9L100.1 1.1L81.8 1.1ZM90.9 15.5L91.2 15.5L91.9 16.2L94.1 23.0L94.9 24.4L95.5 26.2L94.9 27.1L87.6 27.2L86.6 26.8L86.6 25.8L90.2 16.0ZM0.4 1.8L11.8 32.8L12.1 34.5L12.9 35.9L14.1 40.0L14.9 41.4L15.1 42.8L16.0 44.6L16.8 45.1L29.1 45.1L30.0 44.8L30.8 43.6L35.8 29.6L36.4 29.0L37.1 29.8L42.2 44.1L42.8 44.8L43.8 45.1L56.4 45.0L57.6 42.9L59.0 38.4L59.8 37.0L61.0 32.9L61.8 31.5L62.0 30.1L62.8 28.8L63.0 27.4L63.8 26.0L65.0 21.9L65.8 20.5L66.1 18.8L72.2 2.1L72.0 1.4L71.1 1.1L56.8 1.1L55.4 1.5L49.9 18.0L49.1 18.6L48.1 17.4L43.8 3.6L42.5 1.2L30.4 1.2L29.2 3.0L24.8 16.9L24.0 18.5L23.4 18.9L22.9 18.2L20.8 10.9L17.4 1.5L16.1 1.1L1.8 1.1ZM130.9 0.0L130.2 0.6L127.5 1.2L123.6 3.0L122.0 4.1L119.1 7.1L118.0 9.2L117.1 12.8L117.2 16.0L118.1 19.4L120.1 22.5L122.8 24.6L125.4 25.9L128.2 26.8L137.2 28.0L140.1 28.9L141.8 30.8L141.9 32.0L139.9 34.0L138.1 34.5L136.2 34.5L134.0 33.5L133.0 32.0L132.5 29.9L131.8 29.2L117.8 29.1L117.0 29.6L117.2 33.2L118.2 36.1L120.2 39.4L122.5 41.6L126.0 43.8L128.4 44.8L130.9 45.2L131.5 45.9L143.4 45.9L144.2 45.1L146.9 44.6L151.0 42.8L152.6 41.6L154.8 39.5L156.8 36.4L157.8 33.2L157.9 29.0L157.6 27.2L156.8 24.5L155.6 22.5L153.4 20.1L151.6 19.1L148.5 18.0L134.9 15.8L133.2 14.0L133.2 13.2L133.8 12.4L135.1 11.2L138.2 10.9L139.8 11.2L140.8 11.9L141.8 13.1L142.1 14.5L142.8 14.9L156.4 14.9L156.9 14.4L156.6 11.9L155.8 9.1L153.9 6.1L150.8 3.1L147.1 1.2L144.9 0.8L144.0 0.0Z"/></svg></a><button id="mb" aria-label="Abrir índice" aria-expanded="false" aria-controls="nav"><span class="wk"></span></button></header>
+<div id="bar"></div>
+<nav id="nav" aria-label="Índice" inert><button id="x">Cerrar</button><ul></ul><footer><button id="fs">Pantalla completa</button><span>Flechas, espacio o scroll para avanzar. S para el sonido</span></footer></nav>
+<main>
+
+<style>
+#portada .stage{background:#07080e;color:#fff}
+.sky{position:absolute;left:50%;top:50%;width:max(100vw,177.78svh);aspect-ratio:16/9;translate:-50% -50%;clip-path:inset(39.6% 28.5% 40.2% 28.1%);animation:open 2.2s var(--io) .7s forwards}
+.sky img{width:100%;height:100%;object-fit:cover;display:block;scale:1.05;translate:calc(var(--mx,0)*-1.1%) calc(var(--my,0)*-1.1%);transition:translate 1.2s var(--e)}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,#0000 45%,#07080ecc 95%)}
+@keyframes open{to{clip-path:inset(0)}}
+#portada .ti{position:absolute;right:4.5%;bottom:8%;text-align:right}
+#portada h1{font-size:8.4rem;letter-spacing:-.045em}
+#portada .ti p{font-size:2.6rem;line-height:1.35;margin-top:1.4rem}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* celular: portada vertical, con la W completa dentro del ancho de la pantalla */
+@media(max-width:820px){.sky{top:auto;bottom:0;translate:-50% 0;width:max(100vw,45.25svh);aspect-ratio:1000/2210;clip-path:inset(49% 7.8% 40.5% 8.3%);animation-delay:.4s}.sky img{scale:1;translate:none}#portada h1,#portada .ti p{--t:1.3s!important}#portada h1{font-size:6rem}#portada .ti p{font-size:2rem}#portada .ti{bottom:7rem}}
+@media(prefers-reduced-motion:reduce){.sky{clip-path:none}}
+</style>
+<section class="sc" id="portada" data-ch="Inicio" data-top="dark"><div class="stage">
+<div class="sky"><picture><source media="(max-width:820px)" srcset="media/portada-movil.jpg"><img src="media/portada.jpg" alt="La W de Wasabi hecha de superficie lunar, flotando en el espacio entre asteroides y un astronauta"></picture></div><canvas id="dust"></canvas>
+<div class="ti"><h1 class="sp" data-in="0" style="--t:2.1s">Via Disegno</h1><p class="rv" data-in="0" style="--t:2.5s">Lanzamiento<br>Diciembre 2026</p></div>
+</div></section>
+
+<section class="sc" id="objetivos" data-ch="Objetivos"><div class="stage">
+<svg class="fr" data-in="0"><path pathLength="1"/></svg>
+<div class="lay" data-in="0"><h2 class="sp lt" data-in="0" style="--t:.5s">Objetivos de comunicación</h2><p class="st sp" data-in="0" style="--t:.8s">Posicionar a Via Disegno como el shopping de referencia en diseño, decoración y lifestyle, construyendo una identidad de marca propia que trascienda a los locales y genere nuevas motivaciones de visita para el consumidor final, sin perder relevancia dentro de la comunidad profesional.</p></div>
+</div></section>
+<style>.lt{color:var(--l);font-size:6.4rem;font-weight:800;margin-bottom:4rem}#objetivos .st{font-size:3.1rem}@media(max-width:820px){.lt{font-size:3.8rem;margin-bottom:2.4rem}#objetivos .st{font-size:2.2rem}}</style>
+
+<section class="sc" id="desafio" data-ch="Desafío" data-steps="2"><div class="stage">
+<div class="pn" data-in="0" data-big="1"></div>
+<div class="pt"><h2 class="sp" data-in="0-0" style="--t:.3s">Desafío</h2></div>
+<div class="lay cr" data-in="1"><p class="st sp" data-in="1" style="--t:.5s">El desafío estratégico está en construir una percepción de marca más fuerte para el consumidor final, logrando que el mall sea visto como un destino aspiracional, curado, premium y relevante para quienes están pensando en su casa, su estilo de vida o sus proyectos de diseño.</p></div>
+</div></section>
+
+<style>
+#equilibrio .stage{display:flex;flex-direction:column;padding:8.9svh 1.56vw 2.7svh}
+#equilibrio h2{font-size:4rem;text-align:center;padding:3rem 0 5rem}
+.duo{flex:1;display:flex;gap:1.6rem}
+.duo button{flex:1;border-radius:2.4rem;padding:4.4rem;display:flex;flex-direction:column;justify-content:space-between;transition:flex 1s var(--e),opacity .9s,transform 1.1s var(--e);background:var(--g);color:var(--c)}
+.duo button+button{background:var(--l);color:var(--g)}
+.duo button.act{flex:1.55}
+.duo strong{font-size:5.4rem;line-height:1.05;letter-spacing:-.035em;font-weight:600;max-width:8.5em}
+.duo span{font-size:2.3rem;line-height:1.42;max-width:26em}
+@media(max-width:820px){#equilibrio .stage{padding:8rem 1.4rem 1.4rem}#equilibrio h2{font-size:2.6rem;padding:0 1rem 2.4rem}.duo{flex-direction:column}.duo button{padding:2.6rem;gap:2rem}.duo strong{font-size:3.6rem}.duo span{font-size:1.75rem}}
+</style>
+<section class="sc" id="equilibrio"><div class="stage">
+<h2 class="sp" data-in="0">El posicionamiento debe equilibrar dos dimensiones:</h2>
+<div class="duo"><button class="rv" data-in="0" style="--i:2"><strong>Autoridad profesional</strong><span>Mantener relevancia para arquitectos, decoradores e interioristas.</span></button><button class="rv" data-in="0" style="--i:4"><strong>Deseabilidad para consumidor final</strong><span>Acercar el mall a un público de alto nivel que puede no estar vinculado profesionalmente al diseño, pero sí tiene interés y capacidad de compra.</span></button></div>
+</div></section>
+
+<style>
+.grow{position:absolute;left:50%;top:50%;width:98rem;height:31rem;translate:-50% -50%;background:var(--g);border-radius:4rem;clip-path:inset(49% 48% round 4rem);transition:clip-path .6s}
+.grow.on{clip-path:inset(0 round 4rem);transition:clip-path 1.4s var(--io)}
+#pertenecer .st{color:var(--c);font-weight:600;font-size:3.9rem;line-height:1.24;max-width:80rem}
+@media(max-width:820px){.grow{width:calc(100% - 2.8rem);height:46rem}#pertenecer .st{font-size:2.8rem;padding:0 1.6rem}}
+</style>
+<section class="sc" id="pertenecer"><div class="stage"><div class="grow" data-in="0"></div>
+<div class="lay" data-in="0"><p class="st sp" data-in="0" style="--t:.7s">No se trata únicamente de dar a conocer lo que hay en Via Disegno, sino de hacer que las personas quieran formar parte de lo que sucede ahí</p></div></div></section>
+
+<style>
+#motivaciones .stage{display:flex;flex-direction:column;padding:9.6rem 5vw 7rem}
+#motivaciones h2{font-size:4rem;text-align:center;padding:3rem 0 5rem;line-height:1.2}
+.four{flex:1;display:flex;gap:1.6rem}
+.four button{flex:1;position:relative;overflow:hidden;border-radius:2.4rem;border:1.5px solid var(--g);transition:flex 1s var(--e),opacity .9s,transform 1.1s var(--e),background .5s,color .5s}
+.four button.act{flex:2.5;background:var(--g);color:var(--c)}
+.four strong{position:absolute;left:2.8rem;right:2rem;bottom:2.8rem;font-size:2.75rem;line-height:1.1;letter-spacing:-.03em;font-weight:600}
+.four span{position:absolute;left:2.8rem;top:3rem;width:42rem;font-size:3rem;line-height:1.28;letter-spacing:-.015em;opacity:0;transform:translateY(2rem);transition:.25s}
+.four .act span{opacity:1;transform:none;transition:.8s var(--e) .35s}
+@media(max-width:820px){#motivaciones .stage{padding:7rem 1.4rem 2rem}#motivaciones h2{font-size:2.5rem;padding:0 1rem 2rem}.four{flex-direction:column;gap:1rem}.four span{width:auto;right:2rem;font-size:2rem;left:2.2rem;top:2rem}.four strong{left:2.2rem;bottom:1.8rem;font-size:2.4rem}.four button.act{flex:2.8}}
+</style>
+<section class="sc" id="motivaciones" data-steps="4"><div class="stage">
+<h2 class="sp" data-in="0">Para eso, la comunicación debería trabajar<br>sobre cuatro motivaciones:</h2>
+<div class="four" data-seq>
+<button class="rv" data-in="0" style="--i:1"><span>Mostrar un lugar en el que dan ganas de estar.</span><strong>Deseo</strong></button>
+<button class="rv" data-in="0" style="--i:2"><span>Transmitir que siempre hay algo interesante por descubrir.</span><strong>Curiosidad</strong></button>
+<button class="rv" data-in="0" style="--i:3"><span>Acercar el diseño a las personas, incluso cuando no tienen un proyecto en mente.</span><strong>Inspiración</strong></button>
+<button class="rv" data-in="0" style="--i:4"><span>Fomentar que las personas se junten en Via Disegno, ya sea una reunión de trabajo, una merienda o una tarde en familia.</span><strong>Lugar de encuentro</strong></button>
+</div></div></section>
+
+<style>
+.rw{position:absolute;width:26rem;padding:2rem 2.2rem;background:#fff;border-radius:2rem;font-size:1.45rem;line-height:1.42;text-align:left;translate:calc(var(--mx,0)*var(--z)) calc(var(--my,0)*var(--z));transition:opacity .4s,transform .6s,translate 1.4s var(--e)}
+.rw.on{transition:opacity .9s var(--e) calc(var(--i)*110ms + .4s),transform 1.2s var(--e) calc(var(--i)*110ms + .4s),translate 1.4s var(--e)}
+.rw b{display:block}.rw small{display:flex;justify-content:space-between;font-size:1.25rem;margin:.3rem 0 1rem}.rw small i{color:var(--l);font-style:normal;letter-spacing:.1em}
+#selva h2{font-size:4.9rem;max-width:10em;letter-spacing:-.035em}
+@media(max-width:820px){.rws{position:absolute;left:0;right:0;bottom:4rem;display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 1.4rem;scrollbar-width:none}.rw{position:relative;inset:auto!important;flex:0 0 26rem;scroll-snap-align:center;translate:none}#selva h2{font-size:3.8rem}#selva .lay:first-of-type{padding-bottom:26rem}}
+</style>
+<section class="sc" id="selva" data-steps="2"><div class="stage">
+<div class="lay" data-in="0-0"><h2 class="sp" data-in="0-0">Un espacio muy destacado por los usuarios es Selva</h2></div>
+<div class="rws" id="rws"></div>
+<div class="lay" data-in="1"><p class="st sp" data-in="1" style="--t:.25s">Un espacio muy destacado por los usuarios es Selva. Sin embargo es de la línea de comunicación con menos frecuencia en las publicaciones y no hay ningún anuncio activo actualmente.</p></div>
+</div></section>
+
+<section class="sc" id="plan"><div class="stage"><div class="lay" data-in="0"><p class="st sp" data-in="0">Mostrar que podés ir a mirar muebles o artículos para el hogar y después tomarte un café o sentarte a merendar, hace que Via Disegno se transforme en un plan completo y no solo en ir a una tienda en específico o a un evento puntual.</p></div></div></section>
+
+<style>
+#rol h2{font-size:6.4rem;margin-bottom:3rem}
+/* el bloque está centrado solo y se reacomoda cuando entra la conclusión */
+.ex{display:grid;grid-template-rows:0fr;transition:grid-template-rows .9s var(--io)}.ex.on{grid-template-rows:1fr}.ex>div{overflow:hidden;min-height:0}
+#rol .pill{margin-top:4.4rem;max-width:74rem;font-size:2.1rem;line-height:1.42}
+@media(max-width:820px){#rol h2{font-size:4rem}#rol .pill{font-size:1.7rem;padding:2rem;margin-top:3rem}}
+</style>
+<section class="sc" id="rol" data-ch="Rol de la marca" data-steps="2"><div class="stage">
+<svg class="fr" data-in="0"><path pathLength="1"/></svg>
+<div class="lay" data-in="0"><h2 class="sp" data-in="0" style="--t:.4s">Rol de la marca</h2><p class="st sp" data-in="0" style="--t:.6s">Ser un destino que inspire, sorprenda y genere ganas de volver, independientemente de lo que estés buscando</p>
+<div class="ex" data-in="1"><div><p class="pill rv" data-in="1" style="--t:.25s">Via Disegno debe asumir el rol de curador, no solo de anfitrión de las tiendas. Eso le va a permitir posicionarse como referente</p></div></div></div>
+</div></section>
+
+<section class="sc" id="disfrute"><div class="stage"><div class="lay" data-in="0"><p class="st sp" data-in="0">El desafío es ampliar las ocasiones de visita sin perder la esencia de la marca</p><p class="st sp big" data-in="0" style="--t:.6s">Que Via Disegno deje de ser únicamente un motivo de compra y se convierta también en un motivo de disfrute.</p></div></div></section>
+<style>.st.big{font-weight:600;font-size:5.4rem;line-height:1.14;letter-spacing:-.035em;max-width:96rem}@media(max-width:820px){.st.big{font-size:3.3rem}}</style>
+
+<section class="sc" id="referencias" data-ch="Referencias" data-steps="2"><div class="stage">
+<div class="pn" data-in="0" data-big="1"></div><div class="pt"><h2 class="sp" data-in="0-0" style="--t:.3s">Referencias</h2></div>
+<div class="lay cr" data-in="1"><p class="st sp" data-in="1" style="--t:.5s">Traemos referentes internacionales que se destacan en distintos puntos en los que actualmente no estamos focalizando los contenidos</p></div>
+</div></section>
+
+<style>
+.ref .stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9rem;align-items:center;padding:7.4rem 11vw 2.6rem 5vw}
+.ref h2{font-size:8rem;letter-spacing:-.05em;line-height:.98;margin-bottom:3.6rem}
+.ref p{font-size:2.15rem;line-height:1.46;max-width:25em}.ref p+p{margin-top:2rem}
+.vs{position:relative;display:grid}
+.v{position:relative;display:block;height:57.5rem;aspect-ratio:9/16;grid-area:1/1}
+.v .f{display:block;position:relative;width:100%;height:100%;overflow:hidden;background:var(--g) center/cover;border-radius:.2rem}
+.v video{width:100%;height:100%;object-fit:cover;display:block}
+/* parlante: clic en el video activa o quita el sonido */
+.so{position:absolute;right:1.4rem;bottom:1.4rem;width:44px;height:44px;border-radius:50%;background:var(--g);color:var(--c);display:grid;place-items:center;transition:background .3s,color .3s}
+.so svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.v:hover .so,.snd .so{background:var(--l);color:var(--g)}.so .y,.snd .so .x{display:none}.snd .so .y{display:inline}
+.tk{position:absolute;left:-2.8rem;top:50%;translate:0 -50%;display:grid;gap:.8rem}
+.tk i{display:block;width:.35rem;height:2.4rem;background:var(--g);opacity:.22;transition:height .7s var(--e),opacity .4s}.tk i.act{height:7rem;opacity:1}
+@media(min-width:821px){
+/* videos centrados con aire arriba y abajo; imágenes debajo del encabezado */
+.ref .stage,.pi .stage{padding:0 11.6rem 0 5vw}.ref .stage{gap:7rem}
+.ref .stage>div:first-child,.pi .stage>div:first-child{padding:3rem 0}#planes .stage>div:first-child{padding:6rem 0 1.6rem}
+/* también crecen cuando la ventana es más cuadrada, por ejemplo al lado del chat */
+.v{height:min(95.2svh,77rem)}
+#planes .stage{padding-right:1.56vw}#planes .vs{margin-top:4.4rem}
+.pi .v.im{height:min(100svh - 7.5rem,62rem)}
+.it{clip-path:inset(100% 0 0 0);visibility:hidden;transition:clip-path .9s var(--io),opacity .1s .9s,visibility 0s .9s}
+.it.on{clip-path:inset(0);visibility:visible;transition:clip-path 1s var(--io),opacity 0s,visibility 0s}
+.it.past{clip-path:inset(0);opacity:0}
+.it video{scale:1.18;transition:scale 1.5s var(--e)}.it.on video,.it.past video{scale:1}
+}
+@media(max-width:820px){.sc.ref,.sc.ms{height:auto}.sc.ref .stage,.sc.ms .stage{position:relative;height:auto;min-height:100svh;grid-template-columns:minmax(0,1fr);gap:3rem;padding:9rem 2.4rem 5rem;align-content:center}.ref h2{font-size:4.4rem;margin-bottom:2rem}.ref p{font-size:1.75rem}.ref .vs,.ms .vs{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -2.4rem;padding:0 2.4rem;scrollbar-width:none}.v{flex:none;scroll-snap-align:center;height:auto;width:78vw;max-width:36rem}.tk{display:none}}
+</style>
+<section class="sc ref" id="miami" data-steps="3"><div class="stage"><div><h2 class="sp" data-in="0">Miami Design District</h2><p class="rv" data-in="0" style="--i:3">Integra la moda, el arte, la arquitectura, la gastronomía y el diseño dentro de un mismo universo aspiracional.</p><p class="rv" data-in="0" style="--i:5"><b>Destacamos:</b> la capacidad de integrar y generar deseo de pertenecer. Los contenidos permiten conocer y disfrutar del espacio, poniendo el foco en las personas y las experiencias.</p></div><div class="vs" data-v="miami-1 miami-2 miami-3"></div></div></section>
+<section class="sc ref" id="artz" data-steps="3"><div class="stage"><div><h2 class="sp" data-in="0">Artz Pedregal</h2><p class="rv" data-in="0" style="--i:3">Presenta el espacio como un atractivo en sí mismo.</p><p class="rv" data-in="0" style="--i:5"><b>Destacamos:</b> el uso de recursos combinados de imágenes y videos que destacan de forma atractiva la arquitectura del lugar, y generan deseo de visitarlo.</p></div><div class="vs" data-v="artz-1 artz-2 artz-3"></div></div></section>
+<section class="sc ref" id="arcos" data-steps="3"><div class="stage"><div><h2 class="sp" data-in="0">Distrito Arcos</h2><p class="rv" data-in="0" style="--i:3">Mientras Via Disegno muestra principalmente productos, ambientes, materiales y arquitectura, Distrito Arcos muestra personas interactuando con todo eso.</p><p class="rv" data-in="0" style="--i:5"><b>Destacamos:</b> personas que se prueban ropa, recorren tiendas, toman café, conversan, descubren productos y disfrutan la experiencia desde su punto de vista.</p></div><div class="vs" data-v="arcos-1 arcos-2 arcos-3"></div></div></section>
+
+<style>
+#resumen .stage{display:grid;grid-template-columns:1fr 1fr}
+#resumen .stage>div{padding:8rem 5vw 3rem;display:flex;flex-direction:column;justify-content:center}
+#resumen .r{background:var(--g);color:var(--c);clip-path:inset(0 0 0 100%);transition:clip-path .5s}
+#resumen .r.on{clip-path:inset(0);transition:clip-path 1.3s var(--io) .1s}
+#resumen h2{font-size:4.6rem;min-height:2.4em}
+#resumen li{border-top:1.5px solid;padding:2.8rem 0;font-size:2.8rem;line-height:1.25;letter-spacing:-.02em;min-height:12.6rem}
+#resumen ul{margin-top:2.6rem}#resumen small{display:block;font-size:1.8rem;letter-spacing:0;margin-top:.5rem}
+header.half button{color:var(--c)}
+@media(max-width:820px){#resumen .stage{grid-template-columns:minmax(0,1fr)}#resumen .stage>div{padding:8rem 2.4rem 3rem}#resumen .r{padding-top:4rem!important}#resumen h2{font-size:3.2rem;min-height:0;margin-bottom:2.4rem}#resumen li{font-size:2.1rem;min-height:0;padding:1.7rem 0}#resumen small{font-size:1.6rem}}
+</style>
+<section class="sc" id="resumen" data-ch="Resumen"><div class="stage">
+<div><h2 class="sp" data-in="0">En resumen, incorporamos:</h2><ul><li class="rv" data-in="0" style="--i:3">Contenidos que combinen las experiencias de forma integral.</li><li class="rv" data-in="0" style="--i:5">Los espacios como atractivo en sí mismo.</li><li class="rv" data-in="0" style="--i:7">Humanizar la experiencia de marca.</li></ul></div>
+<div class="r" data-in="0"><h2 class="sp" data-in="0" style="--t:.6s">Además mantenemos de la estrategia actual:</h2><ul><li class="rv" data-in="0" style="--i:9">Colaboraciones con referentes<small>Entrevistas, charlas, recomendaciones</small></li><li class="rv" data-in="0" style="--i:11">Eventos ligados al diseño y la arquitectura.</li><li class="rv" data-in="0" style="--i:13">Promociones y descuentos.</li></ul></div>
+</div></section>
+
+<style>
+#shoppings .stage{display:flex;flex-direction:column;padding:10.5rem 5vw 6rem}
+#shoppings h2{font-size:5.4rem;margin-bottom:4.4rem}
+.gr{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:1.2rem}
+.gr li{background:var(--g);color:var(--c);padding:2.4rem;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.gr li>span{font-size:1.8rem}.gr li>strong{font-size:3.1rem;line-height:1.12;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
+.gr small{display:block;font-size:1.6rem;font-weight:400;letter-spacing:0;margin-top:.6rem}
+.gr li:last-child{grid-column:span 2;background:var(--l);color:var(--g)}.gr .two{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:end}
+@media(max-width:820px){#shoppings .stage{padding:9rem 1.4rem 5rem}#shoppings h2{font-size:3.4rem;margin:0 1rem 2.4rem}.gr{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:.8rem}.gr li{padding:1.6rem;min-height:15rem}.gr li>strong{font-size:2rem}.gr li>span{font-size:1.5rem}}
+</style>
+<section class="sc" id="shoppings"><div class="stage"><h2 class="sp" data-in="0">Conceptos de shoppings actuales</h2><ul class="gr">
+<li class="rv" data-in="0" style="--i:1"><span>Tres Cruces</span><strong>Encontrate con todo</strong></li>
+<li class="rv" data-in="0" style="--i:2"><span>Montevideo Shopping</span><strong>Caminamos juntos siempre</strong></li>
+<li class="rv" data-in="0" style="--i:3"><span>Punta Carretas</span><strong>Somos tendencia</strong></li>
+<li class="rv" data-in="0" style="--i:4"><span>Almenara</span><strong>El shopping sustentable<small>(no es claim)</small></strong></li>
+<li class="rv" data-in="0" style="--i:5"><span>Car One</span><strong>Un shopping que te mueve</strong></li>
+<li class="rv" data-in="0" style="--i:6"><span>Portones Shopping</span><strong>Te queda bien</strong></li>
+<li class="rv" data-in="0" style="--i:8"><span>Via Disegno</span><strong class="two"><span>Inspirate, diseñalo, vivilo<small>2024</small></span><span>Hacé volar tu imaginación<small>2021</small></span></strong></li>
+</ul></div></section>
+
+<style>
+.nu{font-size:40rem!important;font-weight:800!important;line-height:1!important}
+.cl{font-size:13rem;font-weight:800;letter-spacing:-.055em;line-height:.98;color:var(--l);max-width:8.6em}
+.al .cl{color:var(--c)}.al small{font-size:2rem;font-weight:600;border:1.5px solid var(--l);color:var(--l);border-radius:9rem;padding:.7rem 2.2rem;margin-bottom:3.4rem}
+.ab{position:absolute;inset:0;padding:calc(8.9svh + 7.4rem) 9vw calc(2.7svh + 7.4rem);display:grid;grid-template-columns:5fr 7fr;gap:7rem;align-items:center;color:var(--c)}
+.ab h3{font-size:6.4rem;font-weight:800;letter-spacing:-.045em;color:var(--l)}
+.ab p{font-size:1.75rem;line-height:1.5}.ab p+p{margin-top:1.8rem}
+.ll{position:absolute;right:3.6%;bottom:6%;color:var(--c);font-size:2.9rem;font-weight:600;letter-spacing:-.02em}
+@media(max-width:820px){.nu{font-size:22rem!important}.cl{font-size:5.8rem}.ab{grid-template-columns:minmax(0,1fr);gap:2.2rem;padding:12rem 3.4rem 6.4rem;align-content:center}.ab h3{font-size:3.2rem}.ab p{font-size:1.5rem;line-height:1.45}.ab p+p{margin-top:1.1rem}.ll{right:3.4rem;bottom:3.4rem;font-size:2rem}}
+</style>
+<section class="sc" id="conceptos" data-ch="Conceptos"><div class="stage"><div class="pn" data-in="0"></div><div class="pt"><h2 class="sp" data-in="0" style="--t:.3s">Conceptos</h2></div></div></section>
+
+<section class="sc" id="concepto-1" data-steps="4" data-sub="Viví lo que imaginás"><div class="stage">
+<div class="pn" data-in="0" data-big="1"></div><div class="pt"><h2 class="sp nu" data-in="0-0" style="--t:.3s">1.</h2></div>
+<div class="lay" data-in="1-1"><h2 class="cl sp" data-in="1-1" style="--t:.6s">Viví lo que imaginás</h2></div>
+<div class="ab"><h3 class="rv" data-in="2-2" style="--t:.3s">Viví lo que imaginás</h3><div><p class="rv" data-in="2-2" style="--t:.45s">Via Disegno propone una experiencia que va más allá de las compras. Su arquitectura, los espacios al aire libre, las texturas y las diferentes propuestas comerciales invitan a recorrer, descubrir e imaginar. Buscamos conectar con las aspiraciones de las personas, con sus gustos, sus deseos y la forma en la que quieren vivir.</p><p class="rv" data-in="2-2" style="--t:.6s">Posicionar a Via Disegno como un espacio donde encontrar inspiración, descubrir nuevas posibilidades y hacer realidad aquello que imaginan para su hogar. No solo mostrar lo que hay en Via Disegno, sino todo lo que podemos imaginar y vivir a partir de lo que encontramos ahí.</p></div></div>
+<p class="ll rv" data-in="2-2" style="--t:.7s">Abordaje</p>
+<div class="lay al" data-in="3"><small class="rv" data-in="3" style="--t:.4s">Alternativa</small><h2 class="cl sp" data-in="3" style="--t:.4s">La vida que imaginás</h2></div>
+</div></section>
+
+<section class="sc" id="concepto-2" data-steps="5" data-sub="Donde los planes toman forma"><div class="stage">
+<div class="pn" data-in="0" data-big="1"></div><div class="pt"><h2 class="sp nu" data-in="0-0" style="--t:.3s">2.</h2></div>
+<div class="lay" data-in="1-1"><h2 class="cl sp" data-in="1-1" style="--t:.6s">Donde los planes toman forma</h2></div>
+<div class="ab"><h3 class="rv" data-in="2-2" style="--t:.3s">Donde los planes toman forma</h3><div><p class="rv" data-in="2-2" style="--t:.45s">Hay planes que hacemos para disfrutar el presente y otros que imaginamos para el futuro. Via Disegno es un punto de encuentro entre ambos.</p><p class="rv" data-in="2-2" style="--t:.55s">Un lugar donde salir a pasear, compartir un café, disfrutar de un evento y, al mismo tiempo, encontrar inspiración para renovar un espacio, transformar nuestro hogar o darle forma a esa idea que tenemos hace tiempo.</p><p class="rv" data-in="2-2" style="--t:.65s">El concepto juega con el doble significado de los planes, integrando la experiencia de visitar Via Disegno con las posibilidades que ofrece su propuesta comercial. El plan de ir y los planes que nacen al estar ahí.</p></div></div>
+<p class="ll rv" data-in="2-2" style="--t:.7s">Abordaje</p>
+<div class="lay al" data-in="3-3"><small class="rv" data-in="3-3" style="--t:.4s">Alternativa</small><h2 class="cl sp" data-in="3-3" style="--t:.4s">Un destino que inspira</h2></div>
+<div class="ab"><h3 class="rv" data-in="4" style="--t:.3s;color:var(--c)">Un destino que inspira</h3><div><p class="rv" data-in="4" style="--t:.45s">Via Disegno reúne en un mismo lugar diseño, decoración, arquitectura, gastronomía y entretenimiento. Una combinación de propuestas que hace que visitarlo sea un plan en sí mismo.</p><p class="rv" data-in="4" style="--t:.55s">Buscamos posicionarlo como una alternativa de paseo para disfrutar en pareja, en familia o simplemente por el placer de descubrir algo diferente. Un destino al que no necesariamente vamos buscando algo puntual, pero del que siempre podemos llevarnos una nueva idea.</p><p class="rv" data-in="4" style="--t:.65s">Que la inspiración no sea solamente un motivo para ir, sino también una consecuencia de haber ido.</p></div></div>
+<p class="ll rv" data-in="4" style="--t:.7s">Abordaje</p>
+</div></section>
+
+<section class="sc" id="estrategia" data-ch="Estrategia"><div class="stage"><div class="pn" data-in="0"></div><div class="pt"><h2 class="sp" data-in="0" style="--t:.3s">Estrategia de contenidos</h2></div></div></section>
+
+<style>
+#pilares .stage{display:flex;flex-direction:column;padding:9rem 5vw 6rem}
+#pilares h2{font-size:4rem;text-align:center;padding:1rem 0 3.4rem}
+.pl{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem}
+.pl button{background:var(--g);color:var(--c);padding:2.4rem 2.2rem;display:flex;flex-direction:column;transition:opacity .9s,transform 1.1s var(--e),background .4s,color .4s}
+.pl button:hover{background:var(--l);color:var(--g)}
+.pl strong{font-size:2.7rem;line-height:1.05;letter-spacing:-.035em;font-weight:600;min-height:2.6em}
+.pl span{font-size:1.6rem;line-height:1.42;display:block}.pl span+span{margin-top:1.2rem}
+.pl small{margin-top:auto;font-size:1.25rem;padding-top:2rem}
+.pl em{font-style:normal;font-weight:600;font-size:2.3rem;line-height:1.14;letter-spacing:-.025em;color:var(--l);min-height:2.3em;margin-top:.8rem;transition:color .4s}.pl button:hover em{color:var(--g)}
+@media(max-width:820px){#pilares .stage{padding:9rem 1.4rem 5rem}#pilares h2{font-size:3rem;padding:0 1rem 2.4rem}.pl{grid-template-columns:minmax(0,1fr)}.pl button{padding:2.4rem}.pl strong{font-size:2.8rem;min-height:0;margin-bottom:1.2rem}.pl em{min-height:0;font-size:2.3rem}}
+</style>
+<section class="sc" id="pilares" data-ch="Pilares"><div class="stage"><h2 class="sp" data-in="0">Entonces nos vamos a enfocar en estos pilares</h2><div class="pl">
+<button class="rv" data-in="0" data-go="lifestyle" style="--i:2"><strong>Lifestyle</strong><span>El objetivo es: generar ganas de estar ahí.</span><span>Mostrar Via Disegno como una alternativa a los paseos comerciales tradicionales.</span><small>Qué queremos que la gente diga:</small><em>“Qué lindo lugar para ir”</em></button>
+<button class="rv" data-in="0" data-go="inspo" style="--i:4"><strong>Inspo y Diseño</strong><span>Acercar el diseño a las personas sin hablar exclusivamente para arquitectos o interioristas. Generar contenidos que despierten curiosidad y que las personas quieran guardar o compartir.</span><small>Qué queremos que la gente diga:</small><em>“Qué interesante, no sabía eso”</em></button>
+<button class="rv" data-in="0" data-go="destino" style="--i:6"><strong>Destino Via</strong><span>Via Disegno como un todo, como un plan completo y no como tiendas aisladas.</span><small>Qué queremos que la gente diga:</small><em>“No sabía que podía encontrar eso ahí”</em></button>
+<button class="rv" data-in="0" data-go="planes" style="--i:8"><strong>Planes diseñados a medida</strong><span>Este pilar tiene que funcionar como una agenda viva del lugar, generamos razones para conocer y para volver.</span><small>Qué queremos que la gente diga:</small><em>“Qué buen plan”</em></button>
+</div></div></section>
+
+<style>
+.pi .stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5.5rem;align-items:center}
+.pi h2{font-size:5.6rem;letter-spacing:-.045em}
+.pi .pill{margin:2rem 0 2rem;font-size:1.55rem;line-height:1.42;padding:1.4rem 2.2rem;max-width:36em;width:fit-content;text-wrap:pretty}
+.pi li{border-top:1.5px solid var(--g);padding:.95rem 0;font-size:1.7rem;line-height:1.36}
+.pi .tx{border-top:1.5px solid var(--g);padding-top:2rem}.pi .tx p{font-size:2.1rem;line-height:1.46;max-width:27em}.pi .tx p+p{margin-top:1.8rem}.pi li:last-child{padding-bottom:0}.pi li>span{display:block;transition:translate .5s var(--e)}.pi li:hover>span{translate:1.4rem}
+.pi .v.im{aspect-ratio:4/5;cursor:zoom-in}
+.pi .v.im .f{transition:scale 1.2s var(--e)}
+.im .f{background-size:cover}#destino li{font-size:2.1rem;padding:1.4rem 0}
+@media(max-width:820px){.pi .stage{grid-template-columns:minmax(0,1fr);gap:3rem;padding:9rem 2.4rem 7rem}.pi h2{font-size:4.2rem}.pi .pill{font-size:1.6rem;padding:1.6rem 2rem;margin:2rem 0}.pi li{font-size:1.7rem}.pi .v,.pi .v.im{width:100%;max-width:38rem;margin:auto}.pi.ms .v{width:78vw;max-width:36rem;margin:0}.pi .tx p{font-size:1.75rem}}
+</style>
+<section class="sc pi ms" data-steps="2" id="lifestyle" data-sub="Lifestyle"><div class="stage"><div><h2 class="sp" data-in="0">Lifestyle</h2><p class="pill rv" data-in="0" style="--i:2">Mostraremos más situaciones de disfrute y menos fotografías de espacios vacíos.</p><ul>
+<li>Un sábado en Via Disegno.</li><li>POV: decidiste hacer un plan diferente y terminaste descubriendo algo increíble.</li><li>Un recorrido por Via Disegno desde los ojos de un visitante.</li><li>Diferentes maneras de disfrutar el mismo lugar.</li><li>Producciones lifestyle con familias, parejas y personas recorriendo el mall.</li><li>Contenidos sensoriales que transmitan la experiencia del espacio: luz, vegetación, arquitectura, sonidos y materiales.</li></ul></div><div class="vs" data-v="miami-3 cafe"></div></div></section>
+<section class="sc pi" id="inspo" data-sub="Inspo y Diseño"><div class="stage"><div><h2 class="sp" data-in="0">Inspo y Diseño</h2><p class="pill rv" data-in="0" style="--i:2">Este pilar también nos permite mantener y potenciar el vínculo con la comunidad profesional, integrándola en contenidos atractivos para el consumidor final.</p><ul>
+<li><b>¿Por qué está diseñado así?</b> Curiosidades detrás de objetos, muebles y elementos cotidianos.</li><li><b>Una cuestión de perspectiva.</b> Diferentes maneras de resolver un mismo espacio.</li><li><b>En palabras de un diseñador.</b> Entrevistas breves a arquitectos, interioristas y referentes.</li><li><b>El diseño está en los detalles.</b> Materiales, texturas, formas y terminaciones.</li><li><b>Ideas para llevar a casa.</b> Inspiración aplicable a los espacios cotidianos.</li></ul></div><div class="vs" data-v="experta"></div></div></section>
+<section class="sc pi ms" data-steps="2" id="destino" data-sub="Destino Via"><div class="stage"><div><h2 class="sp" data-in="0">Destino Via</h2><p class="pill rv" data-in="0" style="--i:2">Que los productos sean de los locales, pero que el contenido sea de Via Disegno</p><ul>
+<li><b>Selección Via.</b> Curaduría de productos de diferentes marcas bajo una misma temática.</li><li><b>De tienda en tienda.</b> Recorridos temáticos por los diferentes locales.</li><li>Producciones creativas que integren productos de varios locales en una misma escena.</li></ul></div><div class="vs" data-v="destino tienda"></div></div></section>
+<section class="sc pi ms" data-steps="2" id="planes" data-sub="Planes diseñados a medida"><div class="stage"><div><h2 class="sp" data-in="0" style="font-size:min(4.8rem,11vw)">Eventos / Planes diseñados a medida</h2><p class="pill rv" data-in="0" style="--i:2">Que siempre haya algo que valga la pena ir a descubrir</p><ul>
+<li><b>Este fin de semana en Via:</b> Agenda de propuestas y recomendaciones.</li><li>Lanzamientos y novedades de las marcas.</li><li>Exposiciones e intervenciones artísticas.</li><li>Propuestas de paseo para disfrutar en familia.</li><li>Activaciones y experiencias especiales.</li><li>Charlas y workshops vinculados al diseño.</li><li>Campañas estacionales y fechas comerciales.</li></ul></div><div class="vs" data-im="evento openhouse" data-alt="Afiche tipográfico de la feria Sold Out Book Fair, Londres|Afiche de Open House Junior, de la Irish Architecture Foundation"></div></div></section>
+
+<section class="sc pi" id="humanizar" data-sub="Humanizar"><div class="stage"><div><h2 class="sp" data-in="0">Humanizar</h2><p class="pill rv" data-in="0" style="--i:2">Ponemos en palabras de un influencer o creador de contenido la experiencia que ofrece el mall</p><div class="tx rv" data-in="0" style="--i:5"><p>A través de perfiles afines al universo de Via Disegno, buscamos acercar la propuesta del mall a nuestra audiencia desde una mirada personal y auténtica. Mostrar distintas formas de recorrerlo, disfrutarlo e integrarlo a la vida cotidiana, generando identificación y cercanía con el público.</p></div></div><div class="vs" data-v="humanizar"></div></div></section>
+
+<style>
+#creadores .stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6rem;align-content:center;padding:6rem 7vw 2.6rem;text-align:center}
+.ov{width:25rem;aspect-ratio:3/4;margin:0 auto 2.6rem;overflow:hidden;clip-path:ellipse(0 0);transition:clip-path .5s}
+.ov.on{clip-path:ellipse(50% 50%);transition:clip-path 1.3s var(--io) calc(var(--i)*90ms)}
+.ov img{width:100%;height:100%;object-fit:cover;display:block;scale:1.25;transition:scale 1.8s var(--e) calc(var(--i)*90ms)}.ov.on img{scale:1}
+#creadores h3{font-size:3.2rem;margin-bottom:1.2rem}#creadores p{font-size:1.75rem;line-height:1.42;max-width:19em;margin:auto}
+@media(max-width:820px){#creadores .stage{grid-template-columns:minmax(0,1fr);gap:5rem;padding:9rem 2.4rem 6rem}.ov{width:22rem}}
+</style>
+<section class="sc" id="creadores" data-sub="Creadores"><div class="stage">
+<div><div class="ov" data-in="0" style="--i:1"><img src="media/sofia.jpg" alt="Sofía del Campo caminando con sus hijas"></div><h3 class="sp" data-in="0" style="--t:.7s">Sofía del Campo</h3><p class="rv" data-in="0" style="--i:9">Vincula el diseño con la vida familiar, integrando los productos de los locales en situaciones cotidianas que combinan estética y funcionalidad.</p></div>
+<div><div class="ov" data-in="0" style="--i:4"><img src="media/diego.jpg" alt="Retrato de Diego Alfonso"></div><h3 class="sp" data-in="0" style="--t:1s">Diego Alfonso</h3><p class="rv" data-in="0" style="--i:12">Vincula la estética personal con el diseño de espacios, poniendo en valor el buen gusto y la atención al detalle, y acercando Via Disegno al universo de la moda y el lifestyle.</p></div>
+<div><div class="ov" data-in="0" style="--i:7"><img src="media/opi.jpg" alt="Opi Vidal con sus hijos"></div><h3 class="sp" data-in="0" style="--t:1.3s">Opi Vidal</h3><p class="rv" data-in="0" style="--i:15">Combina humor y lifestyle para posicionar al mall como un destino de paseo en familia o en pareja, generando contenidos espontáneos y descontracturados que incentiven la visita.</p></div>
+</div></section>
+
+<section class="sc pi ms" data-steps="2" id="aspiracional" data-sub="Aspiracional"><div class="stage"><div><h2 class="sp" data-in="0">Aspiracional</h2><p class="pill rv" data-in="0" style="--i:2">Contenido para descubrir Via Disegno como un destino en sí mismo, transmitiendo el estilo de vida y la experiencia integral del mall, más allá de sus tiendas.</p><div class="tx rv" data-in="0" style="--i:5"><p>A través de una estética cuidada y una narrativa visual que combine arquitectura, diseño, gastronomía y lifestyle, buscamos generar el deseo de visitar Via Disegno.</p><p>Mostrar cómo se vive y se disfruta el espacio, invitando al público a imaginarse siendo parte de esa experiencia.</p></div></div><div class="vs" data-v="londres recorrido"></div></div></section>
+
+<section class="sc" id="referentes" data-ch="Referentes en diseño" data-steps="2"><div class="stage">
+<div class="pn" data-in="0" data-big="1"></div><div class="pt"><h2 class="sp" data-in="0-0" style="--t:.3s">Referentes en diseño</h2></div>
+<div class="lay cr" data-in="1"><p class="st sp" data-in="1" style="--t:.5s">Buscamos que nuestro público nos reconozca por nuestro expertise, la curaduría de nuestras propuestas y el valor de la información que compartimos.</p><p class="st sp" data-in="1" style="--t:.9s">Para lograrlo, desarrollaremos propuestas creativas y diferenciales que nos permitan destacarnos frente a la competencia, ofreciendo experiencias y contenidos que otros malls no brindan.</p></div>
+</div></section>
+
+<style>
+#referentes .st{font-size:3.1rem;max-width:84rem}
+/* videos de propuesta, a pantalla completa: arrancan solos y con sonido */
+.fv{position:absolute;inset:0;background:#000}
+.fv video{width:100%;height:100%;object-fit:contain;display:block;cursor:pointer}
+.fc{position:absolute;right:2.4rem;bottom:2.4rem;display:flex;gap:1rem;opacity:0;transition:opacity .4s}
+.fv.mv .fc,.fv.mu .fc,.fc:focus-within{opacity:1}
+.fc button{width:48px;height:48px;border-radius:50%;background:var(--g);color:var(--c);display:grid;place-items:center;transition:background .3s,color .3s}.fc button:hover,.fv.mu .fs{background:var(--l);color:var(--g)}
+.fc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fv .y,.fv .pl2{display:inline}.fv .x,.fv .pa{display:none}.fv.mu .x,.fv.go .pa{display:inline}.fv.mu .y,.fv.go .pl2{display:none}
+@media(max-width:820px){#referentes .st{font-size:2.1rem}.sc.full .stage{min-height:100svh!important}.fc{opacity:1;bottom:5rem}}
+</style>
+<section class="sc full" id="demo" data-top="video"><div class="stage"><div class="fv" data-src="demo" data-t="Video: Viví lo que imaginás, una herramienta para probar los muebles del mall en tu casa"></div></div></section>
+
+<style>
+#medicion .pt{font-size:6.6rem}#medicion .pt h2{max-width:10em;line-height:1.08}
+.bars{display:grid;gap:.9rem;width:64rem;max-width:100%}.bars li{background:var(--g);color:var(--c);font-weight:600;font-size:2.1rem;line-height:1.3;padding:1.35rem 3rem;text-align:center}
+.cr .bars{margin-top:3.6rem}.cr .bars li{background:var(--c);color:var(--g)}
+.gx{clip-path:inset(0 50%);transition:clip-path .4s}.gx.on{clip-path:inset(0);transition:clip-path 1s var(--io) calc(var(--i)*130ms + .2s)}
+#acerca .lay{grid-template-columns:minmax(0,1fr)}#acerca .bars{width:94rem;margin-top:4rem;gap:1rem}#acerca .bars li{font-size:2.4rem;padding:1.6rem 3rem}
+@media(max-width:820px){#medicion .pt{font-size:4rem}.bars li,#acerca .bars li{font-size:1.75rem;padding:1.4rem 1.6rem}}
+</style>
+<section class="sc" id="medicion" data-ch="Medición" data-steps="3"><div class="stage">
+<div class="pn" data-in="0" data-big="1"></div><div class="pt"><h2 class="sp" data-in="0-0" style="--t:.3s">¿Cómo vamos a medir el alcance de las campañas?</h2></div>
+<div class="lay cr" data-in="1"><p class="st sp" data-in="1" style="--t:.5s">El primer punto clave va a estar en las matrículas de autos:</p><div class="ex" data-in="2"><div><ul class="bars"><li class="gx" data-in="2" style="--i:1">Medir cuántas nuevas llegan mes a mes</li><li class="gx" data-in="2" style="--i:2">Cantidad total mes a mes</li><li class="gx" data-in="2" style="--i:3">Mes 2027 vs mes 2026</li></ul></div></div></div>
+</div></section>
+<section class="sc" id="propuestas"><div class="stage"><div class="lay" data-in="0"><p class="st sp big" data-in="0">Además, propuestas creativas para medir quiénes llegan a partir de nuestras campañas.</p></div></div></section>
+<section class="sc full" id="boarding" data-top="video"><div class="stage"><div class="fv" data-src="boarding" data-t="Video: Un destino que inspira, el boarding pass para conocer Selva"></div></div></section>
+<section class="sc" id="acerca" data-ch="Objetivos principales"><div class="stage"><div class="lay" data-in="0"><p class="st sp" data-in="0">Cada una de estas propuestas nos acerca a nuestros objetivos principales:</p><ul class="bars"><li class="gx" data-in="0" style="--i:4">Aumentar la visibilidad de Via Disegno como destino de diseño y decoración</li><li class="gx" data-in="0" style="--i:5">Mostrar todo lo que ofrece el mall</li><li class="gx" data-in="0" style="--i:6">Atraer consumidor final objetivo</li><li class="gx" data-in="0" style="--i:7">Mejorar la medición de tráfico físico y comportamiento de visitantes</li><li class="gx" data-in="0" style="--i:8">Mantener y potenciar el vínculo con profesionales del rubro</li></ul></div></div></section>
+
+<style>
+#gracias .stage,#cierre .stage{background:var(--l)}
+#gracias .fr{inset:15%;width:70%;height:70%;stroke-width:3}#gracias .pt{color:var(--g);font-size:15rem}
+#cierre .stage::before{content:"";position:absolute;inset:0;background:var(--g);--d:0px;transition:--d .2s;clip-path:polygon(calc(50% - 1.28*var(--d)) 0,calc(50% - .866*var(--d)) var(--d),calc(50% - .452*var(--d)) 0,calc(50% + .452*var(--d)) 0,calc(50% + .866*var(--d)) var(--d),calc(50% + 1.28*var(--d)) 0,50% 0,50% 100%,calc(50% + .414*var(--d)) 100%,50% calc(100% - var(--d)),calc(50% - .414*var(--d)) 100%,50% 100%,50% 0)}
+#cierre.rest .stage::before{--d:8.4rem;transition:--d 1.1s var(--e)}
+#cierre h2{position:absolute;left:8%;top:17%;font-size:7.4rem;line-height:1.12;letter-spacing:-.035em}
+.lg{position:absolute;right:8%;top:17%;display:flex;gap:4rem;align-items:center}.lg img{height:5.2rem}
+.ct{position:absolute;left:8%;bottom:13%;display:flex;gap:4.4rem;align-items:end;font-size:2.1rem;line-height:1.4}.ct a{text-decoration:none;display:block}.ct a:hover{text-decoration:underline}
+.mk{position:absolute;right:8%;bottom:13%;width:17.4rem}.mk i{display:block;height:4.5rem;background:var(--g);--d:1.8rem;clip-path:var(--w);margin-bottom:.9rem}.mk svg{display:block;width:100%;fill:var(--g)}
+@media(max-width:820px){#gracias .fr{inset:22% 5%;width:90%;height:56%}#gracias .pt{font-size:7rem}#cierre .stage{display:flex;flex-direction:column;gap:3rem;justify-content:center;padding:8rem 2.4rem 6rem}#cierre .stage::before{display:none}#cierre h2,.lg,.ct,.mk{position:relative;inset:auto}#cierre h2{font-size:min(3.9rem,10.4vw)}.lg img{height:3.6rem}.ct{flex-direction:column;align-items:start;gap:1.6rem;font-size:1.8rem}.mk{width:14rem}}
+</style>
+<section class="sc" id="gracias" data-ch="Cierre" data-top="lime"><div class="stage"><svg class="fr" data-in="0"><path pathLength="1"/></svg><div class="pt"><h2 class="sp" data-in="0" style="--t:.8s">Gracias!</h2></div></div></section>
+<section class="sc" id="cierre" data-top="none"><div class="stage"><h2 class="sp" data-in="0">Con nosotros,<br>las marcas no solo<br>están presentes,<br>lideran.</h2>
+<div class="lg rv" data-in="0" style="--i:6"><img src="media/iab.png" alt="iab Uruguay"><img src="media/creatives.png" alt="Creatives for the Future"><img src="media/gptw.png" alt="Great Place To Work"></div>
+<div class="ct rv" data-in="0" style="--i:8"><a href="https://wasabi.com.uy"><b>wasabi.com.uy</b></a><span>Obligado 1384<br>Montevideo, Uruguay</span><span><a href="mailto:info@wasabi.com.uy">info@wasabi.com.uy</a><a href="tel:+59827077469">+598 2707 7469</a></span></div>
+<div class="mk rv" data-in="0" style="--i:10"><i></i><svg viewBox="0 0 277 46" fill-rule="evenodd" role="img" aria-label="Wasabi"><path d="M261.2 1.2L260.5 2.1L260.5 44.4L261.6 45.1L276.9 45.1L276.9 1.2ZM213.2 1.4L213.0 2.0L213.0 44.4L213.2 44.8L242.5 44.9L248.0 43.8L250.4 42.6L253.6 40.0L254.9 38.2L255.9 35.8L256.4 32.8L256.4 30.2L255.8 26.9L254.8 24.9L253.2 23.1L251.1 21.5L251.2 20.8L253.4 18.5L254.6 16.6L255.1 14.2L255.1 11.6L254.6 8.6L253.8 6.6L251.8 4.2L248.0 2.1L243.1 1.1L213.8 1.1ZM229.4 28.4L230.4 27.4L237.1 27.4L238.6 27.9L239.4 28.6L239.9 29.8L239.9 30.9L239.0 32.4L238.1 33.0L236.2 33.2L230.1 33.1L229.4 32.4ZM229.8 12.1L230.5 11.4L236.6 11.5L237.9 12.0L238.8 12.9L239.0 14.8L238.6 15.6L237.0 16.9L230.5 17.0L229.6 16.1ZM174.6 1.2L173.2 3.8L172.9 5.4L169.2 14.8L168.9 16.5L168.1 17.9L166.9 22.0L166.1 23.4L165.9 24.8L162.1 34.4L161.8 36.1L158.9 43.5L158.9 44.8L159.8 45.1L174.9 45.1L175.9 44.5L177.5 39.6L178.6 38.4L190.2 38.4L191.2 39.6L192.2 42.9L193.4 45.0L209.6 45.0L210.0 44.6L209.8 42.9L209.0 41.5L208.8 40.1L208.0 38.8L207.8 37.4L207.0 36.0L206.8 34.6L205.0 30.5L204.8 29.1L204.0 27.8L203.6 26.0L194.6 1.6L193.1 1.1ZM184.4 15.1L185.0 15.6L188.1 24.5L188.9 25.8L188.9 26.6L188.1 27.2L180.6 27.2L179.9 26.5L184.0 15.4ZM81.1 1.4L80.1 2.9L78.9 7.0L78.1 8.4L77.9 9.8L75.1 16.6L73.8 21.1L73.1 22.2L65.8 43.1L65.2 43.9L65.4 44.9L66.0 45.1L81.1 45.1L82.5 44.4L84.1 39.4L85.4 38.4L96.5 38.4L97.6 39.0L99.2 44.1L100.2 45.0L116.4 45.0L116.8 44.5L116.6 43.8L116.0 42.8L115.6 41.0L101.2 1.9L100.1 1.1L81.8 1.1ZM90.9 15.5L91.2 15.5L91.9 16.2L94.1 23.0L94.9 24.4L95.5 26.2L94.9 27.1L87.6 27.2L86.6 26.8L86.6 25.8L90.2 16.0ZM0.4 1.8L11.8 32.8L12.1 34.5L12.9 35.9L14.1 40.0L14.9 41.4L15.1 42.8L16.0 44.6L16.8 45.1L29.1 45.1L30.0 44.8L30.8 43.6L35.8 29.6L36.4 29.0L37.1 29.8L42.2 44.1L42.8 44.8L43.8 45.1L56.4 45.0L57.6 42.9L59.0 38.4L59.8 37.0L61.0 32.9L61.8 31.5L62.0 30.1L62.8 28.8L63.0 27.4L63.8 26.0L65.0 21.9L65.8 20.5L66.1 18.8L72.2 2.1L72.0 1.4L71.1 1.1L56.8 1.1L55.4 1.5L49.9 18.0L49.1 18.6L48.1 17.4L43.8 3.6L42.5 1.2L30.4 1.2L29.2 3.0L24.8 16.9L24.0 18.5L23.4 18.9L22.9 18.2L20.8 10.9L17.4 1.5L16.1 1.1L1.8 1.1ZM130.9 0.0L130.2 0.6L127.5 1.2L123.6 3.0L122.0 4.1L119.1 7.1L118.0 9.2L117.1 12.8L117.2 16.0L118.1 19.4L120.1 22.5L122.8 24.6L125.4 25.9L128.2 26.8L137.2 28.0L140.1 28.9L141.8 30.8L141.9 32.0L139.9 34.0L138.1 34.5L136.2 34.5L134.0 33.5L133.0 32.0L132.5 29.9L131.8 29.2L117.8 29.1L117.0 29.6L117.2 33.2L118.2 36.1L120.2 39.4L122.5 41.6L126.0 43.8L128.4 44.8L130.9 45.2L131.5 45.9L143.4 45.9L144.2 45.1L146.9 44.6L151.0 42.8L152.6 41.6L154.8 39.5L156.8 36.4L157.8 33.2L157.9 29.0L157.6 27.2L156.8 24.5L155.6 22.5L153.4 20.1L151.6 19.1L148.5 18.0L134.9 15.8L133.2 14.0L133.2 13.2L133.8 12.4L135.1 11.2L138.2 10.9L139.8 11.2L140.8 11.9L141.8 13.1L142.1 14.5L142.8 14.9L156.4 14.9L156.9 14.4L156.6 11.9L155.8 9.1L153.9 6.1L150.8 3.1L147.1 1.2L144.9 0.8L144.0 0.0Z"/></svg></div></div></section>
+</main>
+
+<style>
+#lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#002c0bf2;color:var(--c);padding:0}
+#lb::backdrop{background:none}
+#lb[open]{display:grid;place-items:center;animation:fi .4s}
+@keyframes fi{from{opacity:0}}
+#lb .in{height:88svh;max-width:92vw;animation:up .8s var(--e)}@keyframes up{from{transform:translateY(5rem) scale(.95)}}
+#lb video,#lb img{height:100%;max-width:92vw;object-fit:contain;display:block}
+#lb button{position:absolute;min-width:56px;min-height:56px;font-weight:600;font-size:1.7rem;padding:1rem 2rem}
+#lb .c{top:0;right:0}#lb button:hover{color:var(--l)}
+</style>
+<dialog id="lb" aria-label="Referencia ampliada"><div class="in"></div><button class="c">Cerrar</button></dialog>
+
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=matchMedia('(min-width:821px)');
+
+/* ---------- contenido repetido ---------- */
+const RW=[
+['La Reina del color Solange Salaberry',5,'Hace un año','Me encantaron los muebles y todo para decorar tu casa. Lo vi desde fuera, solo el outlet estaba abierto en Domingo. Fui a Selva Café. Un éxito!!! Cheto chetiskmo amor 💘 …','left:5%;top:13%',14],
+['Ariel Perdomo',4,'Hace 6 meses','Buen lugar, con espacios para compras del hogar. Tiene una buena cafetería también','right:6%;top:15%',-18],
+['Alberto Belbussi',5,'Hace un año','Muy lindo lugar y para merendar La Selva 10 puntos','left:9%;bottom:13%',-12],
+['Guillermo Ogorodrik',5,'Hace un año','Buen equipamiento y ambiente, buen almuerzo en Selva','left:42%;bottom:7%',20],
+['Maria Sena',4,'Hace un año','Lo que visito más seguido es Selva café. Excelente lugar. Al resto de los locales no siempre necesito ir pero ha crecido y está en una zona muy accesible','right:7%;bottom:12%',10]];
+$('#rws').innerHTML=RW.map(([n,s,h,t,p,z],i)=>`<article class="rw rv" data-in="0-0" style="${p};--z:${z}px;--i:${i}"><b>${n}</b><small><i role="img" aria-label="${s} de 5 estrellas">${'★'.repeat(s)}${'☆'.repeat(5-s)}</i>${h}</small>${t}</article>`).join('');
+const SPK='<span class="so"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="x" d="m16 9 6 6M22 9l-6 6"/><path class="y" d="M15.5 8.5a5 5 0 0 1 0 7M18.7 5.3a9.5 9.5 0 0 1 0 13.4"/></svg></span>';
+$$('[data-v]').forEach(b=>{const L=b.dataset.v.split(' ');b.innerHTML=L.map((v,i)=>`<button class="v ${L.length>1?'it':'rv'}" data-in="${L.length>1?i+'-'+i:0}" style="--i:4" data-src="${v}" aria-label="Video de referencia ${i+1}: activar o quitar sonido"><span class="f" style="background-image:url(media/${v}.jpg)"><video muted loop playsinline preload="none" poster="media/${v}.jpg"></video></span>${SPK}</button>`).join('')+(L.length>1?`<span class="tk" aria-hidden="true">${'<i></i>'.repeat(L.length)}</span>`:'')});
+$$('[data-im]').forEach(b=>{const L=b.dataset.im.split(' '),A=b.dataset.alt.split('|');b.innerHTML=L.map((v,i)=>`<button class="v im ${L.length>1?'it':'rv'}" data-in="${L.length>1?i+'-'+i:0}" style="--i:4" data-src="${v}" aria-label="Ampliar: ${A[i]}"><span class="f" style="background-image:url(media/${v}.jpg)"></span></button>`).join('')+(L.length>1?`<span class="tk" aria-hidden="true">${'<i></i>'.repeat(L.length)}</span>`:'')});
+$$('.fv').forEach(b=>b.innerHTML=`<video playsinline preload="none" poster="media/${b.dataset.src}.jpg" aria-label="${b.dataset.t}"></video><div class="fc"><button class="pp" aria-label="Pausar o reproducir"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl2" d="M7 4.5v15l12-7.5z"/><path class="pa" d="M8 5v14M16 5v14"/></svg></button><button class="fs" aria-label="Activar o quitar sonido">${SPK.replace(/<\/?span[^>]*>/g,'')}</button></div>`);
+$$('.pi li').forEach((l,i)=>{l.innerHTML=`<span>${l.innerHTML}</span>`;l.className='rv';l.dataset.in='0';l.style.setProperty('--i',4+[...l.parentNode.children].indexOf(l))});
+
+/* ---------- texto por palabras ---------- */
+$$('.sp').forEach(el=>{let k=0;
+ const walk=n=>[...n.childNodes].forEach(c=>{
+  if(c.nodeType===3){const f=document.createDocumentFragment();c.data.split(/(\s+)/).forEach(w=>{if(!w)return;if(!w.trim())return f.append(' ');const m=document.createElement('span'),i=document.createElement('i');m.className='m';i.textContent=w;i.style.setProperty('--k',k++);m.append(i);f.append(m)});c.replaceWith(f)}
+  else if(c.nodeType===1)walk(c)});walk(el)});
+
+/* ---------- escenas y pasos ---------- */
+const range=s=>{const[a,b]=s.split('-');return[+a,b===undefined?99:+b]};
+const SC=$$('.sc').map(el=>{const n=+(el.dataset.steps||(el.dataset.steps=1));el.style.setProperty('--n',n);
+ return{el,n,n0:n,ref:el.matches('.ref,.ms'),full:el.matches('.full'),tk:$('.tk',el),live:false,step:-1,ins:$$('[data-in]',el).map(e=>[e,...range(e.dataset.in)]),big:$('[data-big]',el),seq:$('[data-seq]',el),vids:$$('[data-src] video',el)}});
+let stops=[],vh=innerHeight,cur=0,curSc=null;
+function measure(){vh=innerHeight;stops=[];SC.forEach(s=>{s.n=s.ref&&!wide.matches?1:s.n0;s.el.style.setProperty('--n',s.n)});SC.forEach(s=>{s.top=s.el.offsetTop;s.h=s.el.offsetHeight;for(let i=0;i<s.n;i++)stops.push({s,i,y:s.top+i*vh})});
+ $$('.fr').forEach(f=>{const w=f.clientWidth,h=f.clientHeight,d=(wide.matches?8.4:4.6)*parseFloat(getComputedStyle(document.documentElement).fontSize),c=w/2;
+  $('path',f).setAttribute('d',`M0 0H${c-1.28*d}L${c-.866*d} ${d}L${c-.452*d} 0H${c+.452*d}L${c+.866*d} ${d}L${c+1.28*d} 0H${w}V${h}H${c+.414*d}L${c} ${h-d}L${c-.414*d} ${h}H0Z`)})}
+const head=$('header'),bar=$('#bar');
+/* un solo video a la vez: el del paso actual (en celular, el que está a la vista) */
+let sound=false;
+let fsound=true;/* los videos de propuesta van con sonido, salvo que se apague */
+function playFull(v){v.muted=!fsound;v.play().catch(()=>{if(!v.muted){v.muted=true;v.play().catch(()=>{})}})}
+function sync(s){if(s.full){const v=s.vids[0];if(!s.live){v.pause();return}if(v.paused){try{v.currentTime=0}catch(e){}if(!calm)playFull(v)}return}
+ s.vids.forEach((v,i)=>{const on=s.live&&!$('#lb').open&&(wide.matches?s.vids.length<2||i===s.step:v.seen);
+ if(!on){v.pause();v.muted=true;return}
+ v.muted=!sound;if(!v.paused)return;if(wide.matches)try{v.currentTime=0}catch(e){}
+ if(!calm||sound)v.play().catch(()=>{if(!v.muted){v.muted=true;v.play().catch(()=>{})}})})}
+function pick(box,i){[...box.children].forEach((b,j)=>b.classList.toggle('act',j===i))}
+function paint(){const y=scrollY;let best=null,bv=0;
+ for(const s of SC){const top=s.top-y,vis=(Math.min(vh,top+s.h)-Math.max(0,top))/vh;
+  if(vis>bv+.001){bv=vis;best=s}
+  const live=vis>(wide.matches?.4:.22)?true:vis<=.01?false:s.live,step=Math.max(0,Math.min(s.n-1,Math.round((y-s.top)/vh)));
+  if(vis>(s.full?-6:-1.6)&&!s.src){s.src=1;s.vids.forEach(v=>{v.preload=wide.matches?'auto':'metadata';v.src=`media/${v.closest('[data-src]').dataset.src}.mp4`})}
+  if(s.el.id==='cierre')s.el.classList.toggle('rest',Math.abs(top)<4);
+  if(live===s.live&&step===s.step)continue;
+  if(s.seq&&(step!==s.step))pick(s.seq,step);
+  s.live=live;s.step=step;if(s.tk)pick(s.tk,step);sync(s);
+  for(const[e,a,b]of s.ins){e.classList.toggle('on',live&&step>=a&&step<=b);e.classList.toggle('past',live&&step>b)}
+  if(s.big)s.big.classList.toggle('big',live&&step>=+s.big.dataset.big)}
+ cur=0;for(let i=0;i<stops.length;i++)if(stops[i].y<=y+vh*.5)cur=i;
+ bar.style.transform=`scaleX(${stops.length>1?cur/(stops.length-1):0})`;
+ if(best&&best!==curSc){curSc=best;const t=best.el.dataset.top||'';head.dataset.top=t;const hid=t==='none'||t==='video';head.style.opacity=hid?0:1;head.style.pointerEvents=hid?'none':'';head.inert=hid;bar.style.opacity=t==='video'?0:1;head.classList.toggle('half',best.el.id==='resumen'&&wide.matches);bar.classList.toggle('lm',t==='lime'||t==='none');
+  try{history.replaceState(null,'','#'+best.el.id)}catch(e){}
+  let ch=null;for(const s of SC){if(s.el.dataset.ch)ch=s.el.id;if(s===best)break}
+  $$('#nav li button').forEach(b=>b.classList.toggle('cur',b.dataset.go===ch))}}
+
+/* ---------- movimiento ---------- */
+let anim=0,busy=false;
+function go(i,fast){i=Math.max(0,Math.min(stops.length-1,i));const to=stops[i];if(!to)return;cancelAnimationFrame(anim);
+ const inside=Math.abs(scrollY-to.y)<vh*1.02&&scrollY>=to.s.top-2&&scrollY<=to.s.top+(to.s.n-1)*vh+2;
+ if(fast||calm||inside){busy=false;scrollTo(0,to.y);return}
+ let from=scrollY;const far=to.y-from;if(Math.abs(far)>vh*1.5){from=to.y-Math.sign(far)*vh;scrollTo(0,from)}
+ const t0=performance.now(),D=1050;busy=true;
+ const f=t=>{const p=Math.min(1,(t-t0)/D),e=p<.5?8*p**4:1-(-2*p+2)**4/2;scrollTo(0,from+(to.y-from)*e);if(p<1)anim=requestAnimationFrame(f);else busy=false};anim=requestAnimationFrame(f)}
+const goId=(id,fast)=>{const i=stops.findIndex(s=>s.s.el.id===id);if(i>=0)go(i,fast)};
+const blocked=()=>$('#lb').open||$('#nav').classList.contains('open');
+let lastW=0,lastD=0,lock=0;
+addEventListener('wheel',e=>{if(!wide.matches||e.ctrlKey)return;if(blocked()){if(!$('#nav').classList.contains('open'))e.preventDefault();return}e.preventDefault();
+ const n=performance.now(),d=Math.abs(e.deltaY),fresh=n-lastW>140||d>lastD*1.35+6;lastW=n;lastD=d;
+ if(d<4||busy||n<lock||!fresh)return;lock=n+750;go(cur+Math.sign(e.deltaY))},{passive:false});
+let settle;addEventListener('scroll',()=>{paint();clearTimeout(settle);if(wide.matches&&!busy)settle=setTimeout(()=>{if(!busy&&stops[cur]&&Math.abs(scrollY-stops[cur].y)>2)go(cur)},220)},{passive:true});
+addEventListener('keydown',e=>{if($('#lb').open)return;
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.key==='Escape'&&blocked())return menu(false);if(e.key==='m'||e.key==='M')return menu(!blocked());if(e.key==='f'||e.key==='F')return full();if(e.key==='s'||e.key==='S')return setSound(!sound);
+ if(blocked())return;const btn=e.target.closest?.('button,a');
+ const d={ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key]||(e.key===' '&&!btn?(e.shiftKey?-1:1):0);
+ if(d){e.preventDefault();if(!busy)go(cur+d)}else if(e.key==='Home'){e.preventDefault();go(0)}else if(e.key==='End'){e.preventDefault();go(stops.length-1)}});
+let rt;addEventListener('resize',()=>{const s=stops[cur];clearTimeout(rt);rt=setTimeout(()=>{const w=innerWidth;measure();if(s&&wide.matches)go(stops.findIndex(q=>q.s===s.s&&q.i===s.i),true);paint()},60)});
+addEventListener('hashchange',()=>goId(location.hash.slice(1)));
+$('header a').onclick=e=>{e.preventDefault();go(0)};
+
+/* ---------- índice ---------- */
+const nav=$('#nav');
+$('ul',nav).innerHTML=SC.filter(s=>s.el.dataset.ch).map((s,i)=>`<li style="--i:${i}"><button data-go="${s.el.id}">${s.el.dataset.ch}</button></li>`).join('');
+function menu(o){nav.classList.toggle('open',o);nav.inert=!o;$('#mb').setAttribute('aria-expanded',o);(o?$('#x'):$('#mb')).focus({preventScroll:true})}
+$('#mb').onclick=()=>menu(true);$('#x').onclick=()=>menu(false);
+function full(){try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p?.catch(()=>{})}catch(e){}}
+if(document.fullscreenEnabled)$('#fs').onclick=()=>{full();menu(false)};else $('#fs').remove();
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>{if(nav.contains(b))menu(false);goId(b.dataset.go)}));
+
+/* ---------- interacción ---------- */
+$$('.duo button').forEach((b,i,a)=>['pointerenter','focus','click'].forEach(v=>b.addEventListener(v,()=>pick(b.parentNode,i))));
+$('.duo').addEventListener('pointerleave',()=>pick($('.duo'),-1));
+$$('.four button').forEach((b,i)=>b.addEventListener('click',()=>{const k=stops.findIndex(s=>s.s.el.id==='motivaciones');go(k+i)}));
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||calm)return;const r=document.documentElement.style;r.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(3));r.setProperty('--my',(e.clientY/innerHeight*2-1).toFixed(3))},{passive:true});
+
+/* ---------- sonido y visor de imágenes ---------- */
+$$('.fv').forEach(b=>{const v=$('video',b);let t;
+ const st=()=>{b.classList.toggle('mu',v.muted);b.classList.toggle('go',!v.paused&&!v.ended)};['volumechange','play','pause','ended'].forEach(e=>v.addEventListener(e,st));st();
+ const pp=()=>{if(v.paused||v.ended)playFull(v);else v.pause()};
+ v.addEventListener('click',pp);$('.pp',b).onclick=e=>{e.currentTarget.blur();pp()};$('.fs',b).onclick=e=>{e.currentTarget.blur();fullSound(v)};
+ b.addEventListener('pointermove',()=>{b.classList.add('mv');clearTimeout(t);t=setTimeout(()=>b.classList.remove('mv'),1800)})});
+function fullSound(v){fsound=v.muted;v.muted=!fsound}
+function setSound(o){if(curSc&&curSc.full)return fullSound(curSc.vids[0]);sound=o;document.body.classList.toggle('snd',o);if(curSc)sync(curSc)}
+const lb=$('#lb'),inn=$('.in',lb);
+$$('.v').forEach(b=>b.addEventListener('click',()=>{b.blur();if(!b.classList.contains('im'))return setSound(!sound);
+ const m=new Image();m.src=`media/${b.dataset.src}.jpg`;m.alt=b.getAttribute('aria-label').replace('Ampliar: ','');inn.replaceChildren(m);lb.showModal()}));
+$('.c',lb).onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+const seen=new IntersectionObserver(L=>{L.forEach(e=>e.target.seen=e.intersectionRatio>.6);if(!wide.matches)SC.forEach(s=>s.vids.length&&sync(s))},{threshold:[0,.6,1]});
+$$('.v video').forEach(v=>seen.observe(v));
+
+/* ---------- polvo de estrellas en la portada ---------- */
+if(!calm){const c=$('#dust'),x=c.getContext('2d'),P=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),z:.3+Math.random()*.7,p:Math.random()*6}));
+ (function f(t){requestAnimationFrame(f);if(curSc&&curSc.el.id!=='portada')return;const w=c.clientWidth,h=c.clientHeight;if(c.width!==w||c.height!==h){c.width=w;c.height=h}x.clearRect(0,0,w,h);x.fillStyle='#fff';
+  for(const p of P){p.x=(p.x+p.z*.00012)%1;x.globalAlpha=Math.min(1,Math.max(0,(t-1800)/1500))*p.z*(.45+.45*Math.sin(t/700+p.p));x.beginPath();x.arc(p.x*w,p.y*h,p.z*1.4,0,7);x.fill()}})(0)}
+
+/* ---------- arranque ---------- */
+try{history.scrollRestoration='manual'}catch(e){}
+const start=location.hash.slice(1);measure();if(start&&start!=='portada')goId(start,true);paint();
+document.fonts?.ready.then(()=>{measure();paint()});
+new ResizeObserver(()=>{if(!wide.matches){measure();paint()}}).observe($('main'));
+}
+</script>
+</body>
+</html>
